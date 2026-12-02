@@ -1,6 +1,6 @@
 package spice
 
-// catalog_invariant_test.go pins the invariant the jetkvm, cua, punktfunk, gh, omarchy and
+// catalog_invariant_test.go pins the invariant the jetkvm, gh, omarchy and
 // herdr siblings keep and this plugin needs for the same reason: every method the SCHEMA
 // advertises must be reachable, and every method the plugin routes must be in the schema.
 // Without it a method can sit in the catalog as a phantom (advertised but unimplemented): the
