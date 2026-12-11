@@ -1,15 +1,11 @@
-# The Go gates for this plugin's own module (R7: tests that can fail).
+# The Go gate for this plugin's own module.
 #
-# WHY THIS FILE EXISTS. `candy/plugin-spice/params_repro_test.go` gates the committed
-# `params/cue_types_gen.go` against the canonical generator, but a test that nothing runs
-# is a gate that cannot fail. Measured before this file landed: 120 plugin repos carried
-# `tag-on-merge.yml`, 7 carried a `ci.yml`, and the org-required validator is a thin caller
-# of `pr-validator.yml` (review + check-run gate) — it never runs a repo's `go test`. So
-# this module's reproducibility gate had no venue until this workflow existed.
+# `candy/plugin-spice/params_repro_test.go` holds the committed `params/cue_types_gen.go`
+# to the canonical generator. The org-required validator reviews a pull request and runs no
+# `go test`, so this workflow is where that test, and the rest of the suite, runs.
 #
-# The steps are the same four gates the contract module runs (gofmt, vet, build, test), in
-# that order: formatting and compilation failures are reported before test output, and a
-# test result means nothing before the build is green.
+# The gate itself is opencharly/.github's reusable `plugin-go.yml`: gofmt, vet, build and
+# uncached tests, on the org fleet. This file only names the module.
 name: ci
 
 on:
@@ -27,29 +23,6 @@ permissions:
 
 jobs:
   go:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: candy/plugin-spice/go.mod
-          cache-dependency-path: candy/plugin-spice/go.sum
-
-      - name: gofmt
-        working-directory: candy/plugin-spice
-        run: test -z "$(gofmt -l .)"
-
-      - name: go vet
-        working-directory: candy/plugin-spice
-        run: GOWORK=off go vet ./...
-
-      - name: build
-        working-directory: candy/plugin-spice
-        run: GOWORK=off go build ./...
-
-      # No device is attached on a CI runner; the suite's device-dependent tests skip
-      # visibly (t.Skip) and the params reproducibility gate runs for real.
-      - name: tests
-        working-directory: candy/plugin-spice
-        run: GOWORK=off go test ./... -count=1
+    uses: opencharly/.github/.github/workflows/plugin-go.yml@v2026.345.0543
+    with:
+      working-directory: candy/plugin-spice
