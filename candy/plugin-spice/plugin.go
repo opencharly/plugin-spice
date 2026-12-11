@@ -42,7 +42,8 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // (schema/spice.cue), which the host splices onto the base and validates every
 // authored `spice:` step's plugin_input against.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.174.1700",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "spice", InputDef: "#SpiceInput"}},
-		schemaFS)
+		schemaFS,
+	)
 }
