@@ -14,12 +14,12 @@ package params
 //     Describe channel; the host splices it onto the base (base ++ plugin) and
 //     validates every authored `spice:` step's plugin_input against #SpiceInput.
 //
-// Since the schema-compaction cutover the per-verb fields LEFT core #Op: an
-// authored `spice: <method>` step (scalar sugar) or `spice: {method: …, x: …}`
-// (map form) desugars to the INTERNAL plugin/plugin_input envelope, and every
-// spice-exclusive modifier lives HERE — the method enum is this def's `method` field. The shared assertion matchers
-// (exit_status/stdout/stderr) and the general `timeout` stay on core #Op, read
-// off the step Op by the provider.
+// The verb's own fields are not on core #Op: an authored `spice: <method>`
+// step (scalar sugar) or `spice: {method: …, x: …}` (map form) desugars to
+// the INTERNAL plugin/plugin_input envelope, and every spice-exclusive
+// modifier lives HERE — the method enum is this def's `method` field. The
+// shared assertion matchers (exit_status/stdout/stderr) and the general
+// `timeout` stay on core #Op, read off the step Op by the provider.
 //
 // SELF-CONTAINED: it references NO base def, so it compiles standalone
 // (gengotypes + the load-gate compile) AND splices onto the base (base ++ plugin
@@ -74,7 +74,7 @@ type SpiceInput struct {
 
 	ArtifactNotUniform bool `yaml:"artifact_not_uniform,omitempty" json:"artifact_not_uniform,omitempty"`
 
-	// session — the DETACHED host-side recorder (Cutover A, A-task-2b): `spice: session` starts
+	// session — the DETACHED host-side recorder: `spice: session` starts
 	// the plugin's OWN binary in recorder mode through the runner's generic
 	// background-session service (plugin-check's verb:session seam). The recorder
 	// holds the SPICE wire itself — the provider stays wire-free — polls the display
