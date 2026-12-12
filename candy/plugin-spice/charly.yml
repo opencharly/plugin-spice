@@ -8,10 +8,9 @@ plugin-spice:
             go-builds the provider binary on the HOST, and serves it OUT-OF-PROCESS
             via LocalTransport — so the github.com/Shells-com/spice library lives
             HERE (vendored under third_party/spice), out of charly's core go.mod, with
-            its cgo audio channels (the opus/portaudio decoders) removed ENTIRELY so it
-            is unambiguously pure Go — no opus/portaudio/asound/jack (the fourth
-            dep-shed after candy/plugin-appium, candy/plugin-adb, candy/plugin-kube).
-            Since the schema-compaction cutover an authored `spice:` step desugars to
+            its cgo audio channels (the opus/portaudio decoders) absent, so it
+            is unambiguously pure Go — no opus/portaudio/asound/jack.
+            An authored `spice:` step desugars to
             the internal plugin/plugin_input envelope, and every spice-exclusive
             modifier (method/x/y/text/key/artifact/…) lives in the plugin's OWN
             #SpiceInput (schema/spice.cue); the verb
