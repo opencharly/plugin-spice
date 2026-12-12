@@ -17,8 +17,7 @@ package params
 // Since the schema-compaction cutover the per-verb fields LEFT core #Op: an
 // authored `spice: <method>` step (scalar sugar) or `spice: {method: …, x: …}`
 // (map form) desugars to the INTERNAL plugin/plugin_input envelope, and every
-// spice-exclusive modifier lives HERE — the former core #SpiceMethod enum is
-// this def's `method` field. The shared assertion matchers
+// spice-exclusive modifier lives HERE — the method enum is this def's `method` field. The shared assertion matchers
 // (exit_status/stdout/stderr) and the general `timeout` stay on core #Op, read
 // off the step Op by the provider.
 //
@@ -26,8 +25,8 @@ package params
 // (gengotypes + the load-gate compile) AND splices onto the base (base ++ plugin
 // is a def-name collision check, not a base-reference resolver).
 type SpiceInput struct {
-	// method — the spice method to dispatch (the former core #SpiceMethod enum;
-	// also the scalar-sugar primary: `spice: <method>`).
+	// method — the spice method to dispatch (also
+	// the scalar-sugar primary: `spice: <method>`).
 	//
 	// S3: the words are rows of the `_method` table at the foot of `schema/spice.cue`, and
 	// the enum this field accepts is derived from that table's word list, so the catalog
