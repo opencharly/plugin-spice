@@ -47,7 +47,7 @@ plugin.
   surface), `console.go` / `session.go` / `record.go` (the wire + recorder),
   `third_party/spice/` (the vendored library), `schema/spice.cue`,
   `params/cue_types_gen.go`, `cmd/serve/main.go`.
-- `charly.yml` — the root project manifest (`discover: candy`).
+- `charly.yml` — the root project manifest (`discover: candy`, `plugin:`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related

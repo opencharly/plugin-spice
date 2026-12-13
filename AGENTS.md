@@ -3,8 +3,8 @@
 Standalone plugin repo for the `spice` SPICE-wire check verb (`verb:spice`). The
 plugin is a Go module at `candy/plugin-spice/` (module path
 `github.com/opencharly/plugin-spice/candy/plugin-spice`); the root `charly.yml`
-only declares `discover: candy` so the repo is a project and its candy is
-scanned.
+declares `discover: candy`, so the repo is a project and
+its candy is scanned, and in `plugin:` the plugins its documents use.
 
 Canonical files:
 
