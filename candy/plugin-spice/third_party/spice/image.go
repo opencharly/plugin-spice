@@ -160,8 +160,6 @@ func DecodeImage(buf []byte) (*Image, error) {
 	default:
 		return nil, fmt.Errorf("unsupported image type %d", i.Type)
 	}
-
-	return i, nil
 }
 
 func reverseImgRGBA(img *image.RGBA) {
